@@ -20,6 +20,7 @@ there are no installation or run commands at this stage.
 - Playback of the Yaesu FT-710's five internal voice-message memories.
 - Mode-aware F1–F5 message shortcuts and Escape to stop sending.
 - ADIF and CSV export.
+- Optional automatic QRZ Logbook uploads when online, with persistent offline queuing.
 - Manual logging when the radio is unavailable.
 
 The design will allow later support for contest exchanges, serial numbers,
@@ -38,6 +39,10 @@ per radio and Hamlib version.
 
 See [SPEC.md](SPEC.md) for requirements, implementation decisions, and acceptance
 criteria.
+
+QRZ uploads require a Logbook API key and a qualifying QRZ subscription
+(currently XML or higher). Local logging works without a QRZ account or internet
+connection. See [QRZ's API requirements](https://www.qrz.com/docs/logbook30/api).
 
 ## Licenses
 

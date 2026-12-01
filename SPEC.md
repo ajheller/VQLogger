@@ -47,6 +47,7 @@ workflows.
 - Keyboard CW and programmable CW messages.
 - Yaesu FT-710 internal voice-message playback and stop controls.
 - ADIF and CSV export in the first version.
+- Optional automatic QRZ Logbook uploads, with durable offline queuing.
 - Contest exchanges, state QSO parties, and Cabrillo export in later versions.
 
 The following sections describe proposed implementation defaults. Hardware
@@ -173,6 +174,50 @@ Allow export of the full log or a selected date range. Export must not modify
 stored contacts. ADIF import is a candidate follow-up, not a confirmed first-version
 requirement. Cabrillo export is deferred until contest support exists.
 
+## QRZ Logbook uploads
+
+Provide an opt-in, one-way upload integration for newly saved QSOs. Save locally
+first; internet access and QRZ availability must never be required to log a contact.
+When enabled, persist the QSO and its pending upload in the same SQLite transaction.
+A background worker uploads pending records when QRZ is reachable and resumes
+after application restarts. Earlier contacts are uploaded only through an explicit
+backfill action with a selected range and record count.
+
+### Configuration and API
+
+- Configure the API key for the intended QRZ logbook and verify the station identity
+  matches that destination before uploading.
+- QRZ currently requires an XML-level or higher subscription for API access; show
+  actionable setup, invalid-key, and subscription errors.
+- Use HTTPS POST to `https://logbook.qrz.com/api` with the Logbook API key,
+  `ACTION=INSERT`, and the QSO encoded as ADIF. Reuse the ADIF export mapping.
+- Store credentials through an OS credential store where available; provide a
+  documented environment-variable option for headless systems. Never include
+  keys in logs, exports, the QSO database, or version control.
+- Provide enable/disable, connection validation, and retry-pending actions.
+
+### Delivery and failure behavior
+
+- Track pending, uploading, uploaded, failed, and needs-review states per QSO and
+  destination, with attempt time, uploaded revision, remote ID when returned,
+  and a redacted error description.
+- Retry transient network/server failures with bounded timeouts and capped
+  exponential backoff. Pause automatic retries for authentication/subscription
+  errors; retain queued records until configuration is fixed.
+- Do not mark a QSO uploaded until QRZ acknowledges it. A timeout after submission
+  has an uncertain outcome: reconcile against the destination before resending,
+  or mark it for review if equivalence cannot be established.
+- Handle duplicate responses without blindly treating them as successful matches.
+  Never enable automatic `REPLACE`: QRZ warns that replacement can affect confirmed
+  contacts. The initial integration does not overwrite or delete remote records.
+- If a pending QSO is edited, upload its latest revision. If edited during or after
+  an upload, preserve the uploaded revision and flag the difference for review.
+- Disabling uploads stops new submissions and retains pending work for later.
+- Show a queue count and per-QSO status without interrupting contact entry.
+
+Two-way synchronization, confirmation downloads, and automatic remote updates
+are outside the initial scope. The local database remains the primary log.
+
 ## Future contest and QSO-party support
 
 Keep contest/session definitions and exchange data separate from the core QSO
@@ -201,6 +246,11 @@ migrations as these features arrive; the first version does not need a contest e
 - Save, restart, search, and edit contacts without losing committed records.
 - Verify ADIF and CSV exports with phone, CW, split, Unicode, and multiline-note cases.
 - Confirm CAT failures do not freeze the interface or prevent manual logging.
+- Verify QRZ upload success, offline queue persistence across restarts, reconnect
+  recovery, invalid credentials, subscription errors, and transient failures.
+- Verify uncertain submissions and duplicates do not cause blind overwrites,
+  and edits during/after upload remain visibly distinguishable from uploaded data.
+- Verify disabling uploads prevents new requests and credentials are redacted.
 
 Hardware-dependent features must not be described as verified based only on mocks.
 Exact supported Python, Hamlib, Textual, and OS versions will be recorded once the
@@ -212,4 +262,6 @@ implementation and platform checks establish them.
 - [Hamlib FT-710 backend](https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ft710.c)
 - [Yaesu FT-710 CAT reference](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-710_CAT_OM_ENG_2306-C.pdf)
 - [Textual documentation](https://textual.textualize.io/)
+- [QRZ Logbook API developer guide](https://www.qrz.com/docs/logbook/QRZLogbookAPI.html)
+- [QRZ Logbook API access requirements](https://www.qrz.com/docs/logbook30/api)
 
