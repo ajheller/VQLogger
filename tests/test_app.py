@@ -15,11 +15,16 @@ async def test_keyboard_setup_save_and_exit(tmp_path, size):
     path = tmp_path / "config.json"
     app = VQLoggerApp(Settings(), path)
     async with app.run_test(size=size) as pilot:
-        await pilot.press("n", "0", "c", "a", "l", "l", "ctrl+s")
+        await pilot.press("n", "0", "c", "a", "l", "l", "tab", "w", "1", "a", "w", "ctrl+s")
         assert load_settings(path).station_callsign == "N0CALL"
+        assert load_settings(path).operator_callsign == "W1AW"
+        assert app.query_one("#operator", Input).value == "W1AW"
         assert app.query_one("#callsign", Input).value == "N0CALL"
         await pilot.press("ctrl+q")
     assert app.return_code == 0
+    reopened = VQLoggerApp(load_settings(path), path)
+    async with reopened.run_test(size=size):
+        assert reopened.query_one("#operator", Input).value == "W1AW"
 
 
 async def test_validation_preserves_input_and_disk(tmp_path):

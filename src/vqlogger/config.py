@@ -31,17 +31,21 @@ class Settings:
     rig_host: str = "127.0.0.1"
     rig_port: int = 4532
     schema_version: int = 1
+    operator_callsign: str = ""
 
     def __post_init__(self) -> None:
         if type(self.schema_version) is not int or self.schema_version != 1:
             raise ConfigError("Unsupported configuration version")
         if not isinstance(self.station_callsign, str):
             raise ConfigError("Station callsign must be text")
+        if not isinstance(self.operator_callsign, str):
+            raise ConfigError("Operator callsign must be text")
         if not isinstance(self.rig_host, str) or not self.rig_host.strip():
             raise ConfigError("Hamlib host must not be empty")
         if type(self.rig_port) is not int or not 1 <= self.rig_port <= 65535:
             raise ConfigError("Hamlib port must be between 1 and 65535")
         object.__setattr__(self, "station_callsign", self.station_callsign.strip().upper())
+        object.__setattr__(self, "operator_callsign", self.operator_callsign.strip().upper())
         object.__setattr__(self, "rig_host", self.rig_host.strip())
 
 

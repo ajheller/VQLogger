@@ -56,6 +56,10 @@ frequency/band/mode fields, reports, and optional contact details. Add the entry
 form, recent contacts, callsign history, search, and editing. Settle and document
 the new-contact/start-time/save keyboard workflow here.
 
+Capture separate station/club and operator callsigns per QSO. Test operator changes
+between contacts, preservation of active drafts and older QSOs, explicit corrections,
+and separate identity fields in Stage 3 exports and Stage 7 QRZ payloads.
+
 **Regression coverage:** save/reopen/edit persistence, validation without lost
 input, report defaults, UTC date boundaries, station identity retained per QSO,
 and failed writes that do not report success. Exercise keyboard-only entry and

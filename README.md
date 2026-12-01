@@ -13,6 +13,9 @@ Stage 1 provides a runnable terminal shell and saved station/Hamlib connection
 settings. QSO logging, CAT connections, transmit controls, and QRZ uploads are
 planned for later stages. See [Stage 1 verification](docs/STAGE1.md).
 
+Station settings distinguish the on-air station/club callsign from the individual
+operator callsign. Leave the optional operator field blank if unspecified.
+
 ## Development setup
 
 Use Python 3.11–3.14. Create a virtual environment with `python -m venv .venv`

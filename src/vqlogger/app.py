@@ -35,6 +35,8 @@ class VQLoggerApp(App[None]):
             yield Static("Radio: offline • QRZ: disabled", id="connection")
             yield Label("Station callsign")
             yield Input(value=self.settings.station_callsign, id="callsign")
+            yield Label("Operator callsign (person operating; optional)")
+            yield Input(value=self.settings.operator_callsign, id="operator")
             yield Label("Hamlib host (for future CAT connection)")
             yield Input(value=self.settings.rig_host, id="host")
             yield Label("Hamlib port")
@@ -56,6 +58,7 @@ class VQLoggerApp(App[None]):
             port = int(self.query_one("#port", Input).value)
             settings = Settings(
                 station_callsign=self.query_one("#callsign", Input).value,
+                operator_callsign=self.query_one("#operator", Input).value,
                 rig_host=self.query_one("#host", Input).value,
                 rig_port=port,
             )
@@ -65,4 +68,5 @@ class VQLoggerApp(App[None]):
             return
         self.settings = settings
         self.query_one("#callsign", Input).value = settings.station_callsign
+        self.query_one("#operator", Input).value = settings.operator_callsign
         status.update("Settings saved. Radio remains offline.")

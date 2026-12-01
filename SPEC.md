@@ -67,7 +67,8 @@ Each QSO has a stable identifier and stores:
 | Sent and received reports | Editable defaults of 59 for phone and 599 for CW. |
 | Name and QTH | Optional manually entered text. |
 | Notes | Optional free text. |
-| Station identity | Operator/station callsign and optional station grid, retained with the contact. |
+| Station identity | On-air station/club callsign and optional station grid, retained with the contact. |
+| Operator callsign | Separate callsign of the person operating, retained with each contact. |
 | TX frequency and split | Capture when supported and applicable. |
 | Configured TX power | Optional, with units; do not confuse configured power with measured RF output. |
 
@@ -79,6 +80,15 @@ Capture a radio snapshot when a new contact is started and retain it with the
 draft. Refreshing that snapshot must be explicit once contact entry is underway,
 so tuning away does not silently change the logged contact. Allow manual overrides.
 The exact start/save keyboard workflow will be refined during interface work.
+
+For club activations, station and operator callsigns are distinct settings. Capture
+both in each new QSO draft; an operator change applies to subsequent contacts and
+must not rewrite existing contacts or an active draft. Allow explicit correction
+of a QSO's operator. A blank operator means unspecified, not the club callsign.
+Export the station and operator separately in ADIF (`STATION_CALLSIGN`, `OPERATOR`)
+and CSV (`station_callsign`, `operator_callsign`); omit an unspecified ADIF operator.
+Preserve the distinction in QRZ payloads, keeping the destination tied to the
+station logbook when operators change.
 
 ## Terminal interface
 
