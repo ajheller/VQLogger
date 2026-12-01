@@ -2,7 +2,7 @@
 
 # VQLogger specification
 
-Status: initial specification; application implementation has not started.
+Status: Stage 1 foundation implemented; logging and integrations remain planned.
 
 ## Licenses
 

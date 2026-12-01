@@ -9,8 +9,29 @@ Target platforms are Windows, macOS, Linux, and Raspberry Pi OS.
 
 ## Project status
 
-Initial planning and specification. The application has not been implemented yet;
-there are no installation or run commands at this stage.
+Stage 1 provides a runnable terminal shell and saved station/Hamlib connection
+settings. QSO logging, CAT connections, transmit controls, and QRZ uploads are
+planned for later stages. See [Stage 1 verification](docs/STAGE1.md).
+
+## Development setup
+
+Use Python 3.11–3.14. Create a virtual environment with `python -m venv .venv`
+and activate it (`source .venv/bin/activate` on macOS/Linux, or
+`.venv\Scripts\Activate.ps1` in Windows PowerShell).
+
+Install with `python -m pip install -e ".[dev]"`, then run `vqlogger` or
+`python -m vqlogger`. Use Ctrl+S to save settings and Ctrl+Q to quit.
+Stage 1 does not require Hamlib, a radio, or a QRZ account.
+
+Configuration is saved only on request, in the platform's per-user configuration
+directory (`VQLogger/config.json`). Use `vqlogger --config PATH` to select a
+different file. Invalid configuration is reported without overwriting it.
+The planned database will use a separate per-user data directory.
+
+Run regression checks with `python -m pytest -q` and build distributions with
+`python -m build`. Tests use temporary configuration files and no live services.
+CI is configured for Windows, macOS, and Linux; Raspberry Pi requires a separate
+device check. See [architecture](docs/ARCHITECTURE.md) for module boundaries.
 
 ## First-version scope
 

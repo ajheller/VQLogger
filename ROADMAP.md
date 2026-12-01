@@ -2,7 +2,8 @@
 
 # VQLogger implementation roadmap
 
-Status: draft. No implementation stages have been completed.
+Status: Stage 1 foundation implemented; see [verification](docs/STAGE1.md) for
+local results and pending platform/hardware checks. Stages 2–8 remain planned.
 
 This roadmap implements [SPEC.md](SPEC.md) in small, usable increments. Each stage
 adds regression coverage to protect earlier behavior. Stage completion requires
