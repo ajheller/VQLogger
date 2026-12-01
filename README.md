@@ -40,6 +40,9 @@ per radio and Hamlib version.
 See [SPEC.md](SPEC.md) for requirements, implementation decisions, and acceptance
 criteria.
 
+See [ROADMAP.md](ROADMAP.md) for staged implementation milestones, regression
+testing, and release acceptance gates.
+
 QRZ uploads require a Logbook API key and a qualifying QRZ subscription
 (currently XML or higher). Local logging works without a QRZ account or internet
 connection. See [QRZ's API requirements](https://www.qrz.com/docs/logbook30/api).
